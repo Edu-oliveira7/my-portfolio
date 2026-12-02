@@ -1,0 +1,339 @@
+<!DOCTYPE html><html lang="pt-BR" class="scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Eduardo Oliveira — Portfólio Mobile</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'background-primary': '#F8FAFC',
+        'background-secondary': '#EFF3F8',
+        'surface': '#FFFFFF',
+        'on-surface': '#1D3FBF',
+        'surface-container-low': '#EFF3F8',
+        'surface-container': '#FFFFFF',
+        'surface-container-high': '#E4EAF3',
+        'border-subtle': '#D5DCE8',
+        'outline': '#D5DCE8',
+        'outline-variant': '#E2E8F0',
+        'petrol': '#1D3FBF',
+        'on-petrol': '#F8FAFC',
+        'petrol-muted': '#475569',
+        'primary': '#D9F24A',
+        'on-primary': '#0F172A',
+        'primary-text': '#1D3FBF',
+        'indigo-luminous': '#1D3FBF',
+        'on-indigo-luminous': '#F8FAFC',
+        'indigo-soft': '#1D3FBF',
+        'on-indigo-soft': '#F8FAFC',
+        'text-primary': '#1D3FBF',
+        'text-secondary': '#475569',
+        'primary-10': '#192100',
+        'primary-20': '#2D3900',
+        'primary-80': '#D9F24A',
+        'primary-90': '#ECFA96',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section-sm': '64px',
+        'section-lg': '112px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Space Grotesk"', 'sans-serif'],
+        'headline': ['"Space Grotesk"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-xl': ['64px', { lineHeight: '70px', letterSpacing: '-1.5px', fontWeight: '700' }],
+        'display-xl-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg': ['48px', { lineHeight: '54px', letterSpacing: '-1px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-sm': ['20px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0.5px', fontWeight: '500' }],
+        'mono-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.75px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '400ms',
+        'cinematic-reveal': '600ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'cinematic-reveal': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-enter': 'cubic-bezier(0.16, 1, 0.3, 1)',
+        'cinematic-reveal': 'cubic-bezier(0.22, 1, 0.36, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-background-primary text-text-primary font-body antialiased selection:bg-primary selection:text-on-primary">
+
+  <!-- Mobile Top Cobalt Navigation -->
+  <header class="sticky top-0 z-50 w-full bg-petrol text-on-petrol border-b border-on-petrol/15">
+    <nav aria-label="Navegação mobile" class="px-5 h-16 flex items-center justify-between">
+      <a href="#hero-mobile" class="font-display text-headline-md text-on-petrol tracking-tight">
+        EO<span class="text-primary">.</span>
+      </a>
+      <button id="mobile-menu-btn" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Abrir menu de navegação" aria-expanded="false" class="inline-flex items-center justify-center w-10 h-10 rounded bg-primary text-on-primary">
+        <span class="material-symbols-outlined text-body-lg">menu</span>
+      </button>
+    </nav>
+
+    <!-- Collapsible Mobile Drawer -->
+    <div id="mobile-drawer" class="hidden border-t border-on-petrol/15 bg-petrol px-5 py-gutter-lg">
+      <ul class="flex flex-col gap-gutter-md">
+        <li><a href="#about-mobile" class="block font-label text-label-lg text-on-petrol">About</a></li>
+        <li><a href="#services-mobile" class="block font-label text-label-lg text-on-petrol">Services</a></li>
+        <li><a href="#projects-mobile" class="block font-label text-label-lg text-on-petrol">Projects</a></li>
+        <li><a href="#stack-mobile" class="block font-label text-label-lg text-on-petrol">Stack</a></li>
+        <li><a href="#contact-mobile" class="block font-label text-label-lg text-primary">Contact</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main class="w-full overflow-x-hidden">
+
+    <!-- 1. MOBILE HERO -->
+    <section id="hero-mobile" class="relative px-5 pt-8 pb-14 flex flex-col gap-gutter-lg">
+      <div aria-hidden="true" class="pointer-events-none absolute -top-12 right-0 w-72 h-72 rounded-full opacity-20 blur-3xl" style="background: radial-gradient(circle, #D9F24A 0%, transparent 70%);"></div>
+
+      <!-- 3D Sculpture Compact Focal Frame -->
+      <div class="relative z-10 w-full aspect-[4/3] rounded-xl border border-border-subtle bg-petrol overflow-hidden p-2">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrCB8__F0pst2Z_g3roGLgAEt8TqWXRRlccoT21Ci1uh0nQLwoJtKXE_VhAMIeZC89HeKarppFUPYgXrm0yyYIrqSiujRi7ZkmVeXo2P8ZuvAZpC-tIrrLN6zJNh0vuvj6LIqOeVTJXgEBS80v2hAHCmtKzTqjYrd4123NJX81oOygqu36SC3lVMVsOb8YlONis8bpj1PJHYgh5d7MKis__5xDm3ARROBpnO3w11FNHupNhLnv3YEf0O" alt="Escultura 3D abstrata" class="w-full h-full object-cover rounded-lg">
+        <span data-design-text-token="mono-sm" class="absolute bottom-4 left-4 px-2.5 py-1 rounded bg-surface/95 border border-border-subtle font-mono text-mono-sm text-primary-text">
+          EDUARDO OLIVEIRA
+        </span>
+      </div>
+
+      <div class="relative z-10 flex flex-col gap-gutter-md">
+        <h1 data-design-text-token="display-xl-mobile" class="font-display text-display-xl-mobile text-text-primary text-balance">
+          Transformando ideias em soluções digitais.
+        </h1>
+        <p data-design-text-token="body-md" class="font-body text-body-md text-text-secondary text-pretty">
+          Desenvolvo sistemas, aplicações e experiências digitais que unem tecnologia, funcionalidade e design.
+        </p>
+
+        <div class="flex flex-col gap-gutter-sm pt-gutter-xs">
+          <a href="#projects-mobile" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3.5 rounded bg-primary text-on-primary font-label">
+            <span data-design-text-token="label-lg" class="text-label-lg">Explorar projetos</span>
+            <span class="material-symbols-outlined text-body-lg" aria-hidden="true">arrow_downward</span>
+          </a>
+          <a href="#contact-mobile" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3.5 rounded bg-surface text-text-primary border border-border-subtle font-label">
+            <span data-design-text-token="label-lg" class="text-label-lg">Vamos conversar</span>
+          </a>
+        </div>
+
+        <!-- 3 Disciplines Compact Stack -->
+        <div class="flex flex-col gap-gutter-md pt-gutter-md border-t border-border-subtle mt-gutter-xs">
+          <div class="bg-surface border border-border-subtle rounded-lg p-gutter-md flex flex-col gap-gutter-xs">
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-primary-text">SYSTEM DEVELOPMENT</span>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-text-secondary">Sistemas, aplicações web, dashboards e soluções personalizadas.</p>
+          </div>
+          <div class="bg-surface border border-border-subtle rounded-lg p-gutter-md flex flex-col gap-gutter-xs">
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-primary-text">UI/UX &amp; DIGITAL DESIGN</span>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-text-secondary">Interfaces intuitivas, prototipação e design de produtos digitais.</p>
+          </div>
+          <div class="bg-surface border border-border-subtle rounded-lg p-gutter-md flex flex-col gap-gutter-xs">
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-primary-text">WEB DEVELOPMENT</span>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-text-secondary">Sites institucionais, landing pages e aplicações responsivas.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. MOBILE ABOUT (Petrol Blue Featured Section) -->
+    <section id="about-mobile" class="bg-petrol text-on-petrol px-5 py-14 flex flex-col gap-gutter-lg">
+      <div class="flex flex-col gap-gutter-xs">
+        <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-primary-80 uppercase">Quem está por trás</span>
+        <h2 data-design-text-token="display-lg-mobile" class="font-display text-display-lg-mobile text-on-petrol text-balance">
+          Tecnologia, criatividade e propósito.
+        </h2>
+      </div>
+
+      <div class="w-48 h-48 mx-auto rounded-full p-1 ring-2 ring-primary bg-petrol overflow-hidden">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrANvVltI4H4UcgajDgh2QhDjTjyrjUdLRFzNPAOBYBchYEskEIdNRjkMS98UiJvZLavRoB098pVuk6WeX-z3t7qcL8xA0vrDZT3KExEWa6DbLFhXZEg6eNgPtFW1Ep3DwxbzBTev-ilhKPn6_XADGl94_VHoN-UmNDXnhAL6n7JWedjARCGxN27zgO3uvf-j-O3yE3WD0W92c267h7r2Kc1Cbf9UKSnlnrOwCCHJnrWJ_8ACQLtifsG3FA" alt="Retrato de Eduardo Oliveira" class="w-full h-full rounded-full object-cover object-top">
+      </div>
+
+      <p data-design-text-token="body-md" class="font-body text-body-md text-on-petrol/90 text-pretty">
+        Sou Eduardo Oliveira, desenvolvedor interessado em transformar problemas e ideias em produtos digitais. Trabalho com desenvolvimento web, construção de sistemas e design de interfaces.
+      </p>
+    </section>
+
+    <!-- 3. MOBILE SERVICES -->
+    <section id="services-mobile" class="px-5 py-14 flex flex-col gap-gutter-lg">
+      <div class="flex flex-col gap-gutter-xs">
+        <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-indigo-soft uppercase">Como posso ajudar</span>
+        <h2 data-design-text-token="display-lg-mobile" class="font-display text-display-lg-mobile text-text-primary">
+          Serviços e atuação.
+        </h2>
+      </div>
+
+      <div class="flex flex-col gap-gutter-md">
+        <article class="bg-surface border border-border-subtle rounded-lg p-gutter-lg flex flex-col gap-gutter-sm">
+          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-indigo-luminous">01 — Sistemas e aplicações</span>
+          <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-text-primary">Sistemas sob medida</h3>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-text-secondary text-balance">Gerenciamento, estoque, clientes, dashboards administrativos e aplicações web.</p>
+        </article>
+
+        <article class="bg-background-secondary border border-border-subtle rounded-lg p-gutter-lg flex flex-col gap-gutter-sm">
+          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-indigo-luminous">02 — Sites e experiências web</span>
+          <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-text-primary">Presença web moderna</h3>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-text-secondary">Sites institucionais, landing pages, portfólios e páginas comerciais responsivas.</p>
+        </article>
+
+        <article class="bg-surface border border-border-subtle rounded-lg p-gutter-lg flex flex-col gap-gutter-sm">
+          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-indigo-luminous">03 — UI/UX e Design</span>
+          <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-text-primary">Design de interfaces</h3>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-text-secondary">Prototipação, wireframes, organização de layouts e melhoria de experiência.</p>
+        </article>
+
+        <article class="bg-background-secondary border border-border-subtle rounded-lg p-gutter-lg flex flex-col gap-gutter-sm">
+          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-indigo-luminous">04 — Soluções para negócios</span>
+          <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-text-primary">Digitalização de processos</h3>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-text-secondary">Organização de informações e ferramentas digitais para pequenos negócios.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- 4. MOBILE PROJECTS -->
+    <section id="projects-mobile" class="bg-background-secondary border-y border-outline-variant px-5 py-14 flex flex-col gap-gutter-lg">
+      <div class="flex flex-col gap-gutter-xs">
+        <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-indigo-soft uppercase">Trabalhos selecionados</span>
+        <h2 data-design-text-token="display-lg-mobile" class="font-display text-display-lg-mobile text-text-primary">
+          Ideias que ganharam forma.
+        </h2>
+      </div>
+
+      <div class="flex flex-col gap-gutter-lg">
+        <article class="bg-surface border border-border-subtle rounded-xl p-gutter-lg flex flex-col gap-gutter-sm">
+          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-indigo-luminous">SeOrganize</span>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-text-secondary">Sistema de organização e gerenciamento de tarefas.</p>
+          <div class="flex flex-wrap gap-1.5 pt-1">
+            <span class="px-2 py-0.5 rounded-sm bg-background-secondary border border-border-subtle font-mono text-mono-sm text-indigo-soft">React</span>
+            <span class="px-2 py-0.5 rounded-sm bg-background-secondary border border-border-subtle font-mono text-mono-sm text-indigo-soft">Django</span>
+            <span class="px-2 py-0.5 rounded-sm bg-background-secondary border border-border-subtle font-mono text-mono-sm text-indigo-soft">PostgreSQL</span>
+          </div>
+        </article>
+
+        <article class="bg-surface border border-border-subtle rounded-xl p-gutter-lg flex flex-col gap-gutter-sm">
+          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-indigo-luminous">F1 React</span>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-text-secondary">Projeto web relacionado à Fórmula 1 com navegação dinâmica.</p>
+          <div class="flex flex-wrap gap-1.5 pt-1">
+            <span class="px-2 py-0.5 rounded-sm bg-background-secondary border border-border-subtle font-mono text-mono-sm text-indigo-soft">React</span>
+            <span class="px-2 py-0.5 rounded-sm bg-background-secondary border border-border-subtle font-mono text-mono-sm text-indigo-soft">Vite</span>
+            <span class="px-2 py-0.5 rounded-sm bg-background-secondary border border-border-subtle font-mono text-mono-sm text-indigo-soft">React Router</span>
+          </div>
+        </article>
+
+        <article class="bg-surface border border-border-subtle rounded-xl p-gutter-lg flex flex-col gap-gutter-sm">
+          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-indigo-luminous">Mapa da Jornada</span>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-text-secondary">Atuação em Frontend e Scrum Master.</p>
+          <div class="flex flex-wrap gap-1.5 pt-1">
+            <span class="px-2 py-0.5 rounded-sm bg-background-secondary border border-border-subtle font-mono text-mono-sm text-indigo-soft">Python</span>
+            <span class="px-2 py-0.5 rounded-sm bg-background-secondary border border-border-subtle font-mono text-mono-sm text-indigo-soft">Django</span>
+            <span class="px-2 py-0.5 rounded-sm bg-background-secondary border border-border-subtle font-mono text-mono-sm text-indigo-soft">Tailwind CSS</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 5. MOBILE STACK & CONTACT -->
+    <section id="stack-mobile" class="px-5 py-14 flex flex-col gap-gutter-lg">
+      <div class="flex flex-col gap-gutter-xs">
+        <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-indigo-soft uppercase">Ferramentas</span>
+        <h2 data-design-text-token="headline-lg-mobile" class="font-display text-headline-lg-mobile text-text-primary">
+          As ferramentas por trás das soluções.
+        </h2>
+      </div>
+      <div class="flex flex-wrap gap-2">
+        <span class="px-3 py-1 rounded bg-surface border border-border-subtle font-mono text-mono-sm text-text-primary">React</span>
+        <span class="px-3 py-1 rounded bg-surface border border-border-subtle font-mono text-mono-sm text-text-primary">Next.js</span>
+        <span class="px-3 py-1 rounded bg-surface border border-border-subtle font-mono text-mono-sm text-text-primary">Python</span>
+        <span class="px-3 py-1 rounded bg-surface border border-border-subtle font-mono text-mono-sm text-text-primary">Django</span>
+        <span class="px-3 py-1 rounded bg-surface border border-border-subtle font-mono text-mono-sm text-text-primary">PostgreSQL</span>
+        <span class="px-3 py-1 rounded bg-surface border border-border-subtle font-mono text-mono-sm text-text-primary">Figma</span>
+        <span class="px-3 py-1 rounded bg-surface border border-border-subtle font-mono text-mono-sm text-text-primary">Tailwind CSS</span>
+      </div>
+    </section>
+
+    <section id="contact-mobile" class="bg-petrol text-on-petrol px-5 py-14 flex flex-col gap-gutter-md">
+      <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-primary-80 uppercase">Vamos conversar</span>
+      <h2 data-design-text-token="display-lg-mobile" class="font-display text-display-lg-mobile text-on-petrol text-balance">
+        Tem uma ideia? Vamos tirar do papel.
+      </h2>
+      <p data-design-text-token="body-md" class="font-body text-body-md text-on-petrol/85 text-pretty">
+        Se você precisa desenvolver um sistema, criar uma experiência web ou transformar uma ideia em um produto digital, vamos conversar.
+      </p>
+      <div class="flex flex-col gap-gutter-sm pt-gutter-xs">
+        <a href="https://linkedin.com/in/eduardo-oliveira7/" target="_blank" rel="noopener noreferrer" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3.5 rounded bg-primary text-on-primary font-label">
+          <span class="text-label-lg">Entrar em contato</span>
+          <span class="material-symbols-outlined text-body-lg" aria-hidden="true">arrow_outward</span>
+        </a>
+        <a href="https://github.com/Edu-oliveira7" target="_blank" rel="noopener noreferrer" class="w-full inline-flex items-center justify-center px-gutter-lg py-3.5 rounded bg-surface text-text-primary border border-border-subtle font-label">
+          <span class="text-label-lg">Ver GitHub</span>
+        </a>
+        <a href="https://linkedin.com/in/eduardo-oliveira7/" target="_blank" rel="noopener noreferrer" class="w-full inline-flex items-center justify-center px-gutter-lg py-3.5 rounded bg-surface text-text-primary border border-border-subtle font-label">
+          <span class="text-label-lg">Conectar no LinkedIn</span>
+        </a>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="bg-petrol text-on-petrol border-t border-on-petrol/20 px-5 py-gutter-lg flex items-center justify-between">
+    <span class="font-display text-headline-sm text-on-petrol">EO<span class="text-primary-80">.</span></span>
+    <span class="font-mono text-mono-sm text-on-petrol/80">Eduardo Oliveira // 2026</span>
+  </footer>
+
+  <script>
+    (function () {
+      var btn = document.getElementById('mobile-menu-btn');
+      var drawer = document.getElementById('mobile-drawer');
+      if (btn && drawer) {
+        btn.addEventListener('click', function () {
+          var isHidden = drawer.classList.contains('hidden');
+          drawer.classList.toggle('hidden');
+          btn.setAttribute('aria-expanded', String(isHidden));
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>

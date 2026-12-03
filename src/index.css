@@ -1,0 +1,68 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Space Grotesk", sans-serif;
+  --font-body: "Inter", sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+
+  --color-canvas: #F8FAFC;
+  --color-canvas-alt: #EFF3F8;
+  --color-surface: #FFFFFF;
+  --color-line: #D5DCE8;
+
+  --color-cobalt: #1D3FBF;
+  --color-cobalt-tint: #E8EDFB;
+
+  --color-lime: #D9F24A;
+  --color-on-lime: #0F172A;
+
+  --color-ink: #0A2540;
+  --color-ink-soft: #475569;
+  --color-on-cobalt: #F8FAFC;
+
+  --shadow-editorial: 0 24px 48px -12px rgb(10 37 64 / 14%);
+  --shadow-card-float: 0 12px 28px -8px rgb(10 37 64 / 12%);
+}
+
+@layer base {
+  html {
+    font-family: var(--font-body);
+    color: var(--color-ink);
+    background-color: var(--color-canvas);
+    scroll-padding-top: 5rem;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-lime);
+    outline-offset: 3px;
+  }
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .service-icon {
+    transition: transform 180ms ease;
+  }
+
+  .reveal-card:hover .service-icon {
+    transform: rotate(-6deg) scale(1.05);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html:focus-within {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

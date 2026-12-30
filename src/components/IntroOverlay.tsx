@@ -360,12 +360,6 @@ export function IntroOverlay({ onComplete }: IntroOverlayProps) {
       aria-label="Abertura do portfólio de Eduardo Oliveira"
       className="fixed inset-0 z-[100] bg-cobalt flex flex-col items-center justify-center overflow-hidden select-none px-5"
     >
-      {/* Subtle Architectural Corner Guides */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-6 sm:inset-10 border border-canvas/10 rounded-[20px]"
-      />
-
       {/* Giant Initial "E" that disassembles into kinetic shards */}
       {!reducedMotion && (
         <div

@@ -1,129 +1,290 @@
-import { useState } from 'react';
-import { ArrowRight } from 'lucide-react';
-import { ABOUT_CONTENT, HERO_CONTENT, HERO_MARQUEE_ITEMS } from '../data/portfolio';
-import { Button } from './ui/Button';
-import { MarqueeStrip } from './MarqueeStrip';
+import { useEffect, useRef } from 'react';
+import gsap from 'gsap';
+import { Github, Linkedin, Mail } from 'lucide-react';
+import { CONTACT_CONTENT, HERO_CONTENT } from '../data/portfolio';
 
 export function Hero() {
-  const [imageError, setImageError] = useState(false);
+  const sectionRef = useRef<HTMLElement>(null);
+  const bgLayerRef = useRef<HTMLDivElement>(null);
+  const giantNameRef = useRef<HTMLDivElement>(null);
+  const portraitRef = useRef<HTMLDivElement>(null);
+  const foregroundRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const section = sectionRef.current;
+    if (!section) return;
+
+    const motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const pointerQuery = window.matchMedia('(pointer: fine)');
+
+    let cleanupParallax: (() => void) | undefined;
+
+    const setupParallax = () => {
+      cleanupParallax?.();
+      cleanupParallax = undefined;
+
+      const layers = [
+        { el: bgLayerRef.current, depthX: 8, depthY: 6 },
+        { el: giantNameRef.current, depthX: 22, depthY: 12 },
+        { el: portraitRef.current, depthX: 42, depthY: 16 },
+        { el: foregroundRef.current, depthX: 10, depthY: 5 },
+      ].filter((item): item is { el: HTMLDivElement; depthX: number; depthY: number } =>
+        Boolean(item.el),
+      );
+
+      if (motionQuery.matches || !pointerQuery.matches) {
+        layers.forEach(({ el }) => gsap.set(el, { x: 0, y: 0 }));
+        return;
+      }
+
+      const movers = layers.map(({ el, depthX, depthY }) => ({
+        depthX,
+        depthY,
+        moveX: gsap.quickTo(el, 'x', { duration: 0.75, ease: 'power3.out' }),
+        moveY: gsap.quickTo(el, 'y', { duration: 0.75, ease: 'power3.out' }),
+      }));
+
+      const handleMove = (event: PointerEvent) => {
+        const rect = section.getBoundingClientRect();
+        const nx = (event.clientX - rect.left) / rect.width - 0.5;
+        const ny = (event.clientY - rect.top) / rect.height - 0.5;
+
+        movers.forEach(({ depthX, depthY, moveX, moveY }) => {
+          moveX(-nx * depthX);
+          moveY(-ny * depthY);
+        });
+      };
+
+      const handleLeave = () => {
+        movers.forEach(({ moveX, moveY }) => {
+          moveX(0);
+          moveY(0);
+        });
+      };
+
+      section.addEventListener('pointermove', handleMove, { passive: true });
+      section.addEventListener('pointerleave', handleLeave);
+
+      cleanupParallax = () => {
+        section.removeEventListener('pointermove', handleMove);
+        section.removeEventListener('pointerleave', handleLeave);
+        layers.forEach(({ el }) => {
+          gsap.killTweensOf(el);
+          gsap.set(el, { x: 0, y: 0 });
+        });
+      };
+    };
+
+    setupParallax();
+    motionQuery.addEventListener('change', setupParallax);
+    pointerQuery.addEventListener('change', setupParallax);
+
+    return () => {
+      motionQuery.removeEventListener('change', setupParallax);
+      pointerQuery.removeEventListener('change', setupParallax);
+      cleanupParallax?.();
+    };
+  }, []);
+
+  const socialLinks = [
+    {
+      label: 'GitHub',
+      href: CONTACT_CONTENT.githubUrl,
+      icon: Github,
+      external: true,
+    },
+    {
+      label: 'LinkedIn',
+      href: CONTACT_CONTENT.linkedinUrl,
+      icon: Linkedin,
+      external: true,
+    },
+    {
+      label: 'Gmail',
+      href: `mailto:${CONTACT_CONTENT.email}`,
+      icon: Mail,
+      external: false,
+    },
+  ];
 
   return (
-    <section id="inicio" className="overflow-x-clip bg-cobalt md:bg-canvas">
-      <div className="flex min-h-[calc(100svh-4rem)] flex-col justify-between lg:min-h-[calc(100svh-5rem)]">
-        <div className="mx-auto flex w-full max-w-[1320px] flex-1 items-center px-0 py-0 md:px-8 md:py-8 lg:px-12 lg:py-10">
-          <div className="relative grid w-full grid-cols-1 items-center gap-0 md:gap-10 lg:grid-cols-12 lg:gap-12">
-            {/* Primary Value Proposition & Hierarchy */}
-            <div className="absolute inset-x-0 bottom-0 z-20 flex flex-col gap-3 bg-gradient-to-t from-cobalt via-cobalt/95 to-transparent px-5 pb-8 pt-36 text-canvas sm:px-8 md:static md:order-1 md:gap-5 md:bg-none md:px-0 md:pb-0 md:pt-0 md:text-ink lg:col-span-7">
-              <p className="text-center font-mono text-[10px] font-medium uppercase tracking-[0.18em] text-lime md:hidden">
-                Eduardo Oliveira · Full Stack e Design
-              </p>
-              <h1 className="text-center font-display text-[clamp(1.7rem,8vw,2.4rem)] font-bold uppercase leading-[0.98] tracking-[0.015em] text-canvas md:text-left md:text-[clamp(2.5rem,min(5.6vw,10.5svh),5.25rem)] md:normal-case md:leading-[0.96] md:tracking-[-0.04em] md:text-ink">
-                {HERO_CONTENT.titleLines.map((line) => {
-                  const hasHighlight = line.includes(HERO_CONTENT.highlightWord);
-                  if (!hasHighlight) {
-                    return (
-                      <span key={line} className="block overflow-hidden pb-1">
-                        <span className="hero-line-inner block">{line}</span>
-                      </span>
-                    );
-                  }
+    <section
+      ref={sectionRef}
+      id="inicio"
+      className="relative w-full h-[100svh] overflow-hidden bg-cobalt text-white select-none"
+    >
+      {/* CAMADA 1: Fundo cobalto com profundidade sutil */}
+      <div
+        ref={bgLayerRef}
+        aria-hidden="true"
+        className="pointer-events-none absolute -inset-6 z-[1]"
+      >
+        <div
+          className="hero-enter-bg h-full w-full"
+          style={{
+            background:
+              'radial-gradient(ellipse 70% 65% at 50% 42%, #2449D8 0%, #1D3FBF 55%, #16329B 100%)',
+          }}
+        />
+      </div>
 
-                  const [before, after] = line.split(HERO_CONTENT.highlightWord);
-                  return (
-                    <span key={line} className="block overflow-hidden pb-1">
-                      <span className="hero-line-inner block">
-                        {before}
-                        <mark className="inline-block rounded-[6px] bg-lime px-2 text-on-lime sm:px-4 md:rounded-[8px] md:px-2.5">
-                          {HERO_CONTENT.highlightWord}
-                        </mark>
-                        {after}
-                      </span>
-                    </span>
-                  );
-                })}
-              </h1>
+      {/* CAMADA 2: Nome gigante "EDUARDO" em verde-lima atrás da foto, largo no mobile e desktop */}
+      <div className="pointer-events-none absolute inset-0 z-[2]">
+        <div
+          ref={giantNameRef}
+          aria-hidden="true"
+          className="absolute inset-x-0 top-[10.5%] sm:top-[12.5%] lg:top-[14%] flex justify-center px-[2.5vw] sm:px-[3vw]"
+        >
+          <span
+            className="hero-enter-name font-display font-bold uppercase leading-[0.86] tracking-[-0.045em] md:tracking-[-0.03em] text-[#D9F24A] whitespace-nowrap block"
+            style={{
+              fontSize: 'clamp(58px, 21.2vw, 400px)',
+            }}
+          >
+            <span className="block origin-top scale-y-[1.42] md:scale-y-100">EDUARDO</span>
+          </span>
+        </div>
+      </div>
 
-              <p className="mx-auto max-w-xl text-center font-body text-[14px] leading-[1.5] text-cobalt-tint sm:text-[16px] md:mx-0 md:text-left md:text-[16px] md:leading-[1.6] md:text-ink-soft lg:text-[18px]">
-                {HERO_CONTENT.subtitle}
-              </p>
+      {/* CAMADA 3: Retrato recortado sem fundo centralizado */}
+      <div className="pointer-events-none absolute bottom-[245px] sm:bottom-[210px] md:-bottom-3 left-1/2 -translate-x-1/2 z-[3] h-[48svh] sm:h-[54svh] md:h-[calc(78svh+12px)] flex items-end justify-center">
+        <div ref={portraitRef} className="h-full flex items-end justify-center">
+          <img
+            src="/assets/eduardo-hero.png"
+            alt="Retrato de Eduardo Oliveira"
+            width={1162}
+            height={796}
+            decoding="async"
+            loading="eager"
+            className="hero-enter-portrait h-full w-auto max-w-[148vw] sm:max-w-[115vw] md:max-w-[92vw] object-contain object-bottom drop-shadow-[0_20px_42px_rgba(10,37,64,0.38)]"
+          />
+        </div>
+      </div>
 
-              <div className="flex flex-col gap-2 pt-1 sm:flex-row sm:items-center md:gap-3">
-                <Button
-                  href="#projetos"
-                  data-magnetic
-                  className="group w-full shrink-0 justify-center whitespace-nowrap sm:w-auto"
-                >
-                  <span>{HERO_CONTENT.primaryCta}</span>
-                  <ArrowRight
-                    className="h-5 w-5 transition-transform duration-150 group-hover:translate-x-1.5"
-                    aria-hidden="true"
-                  />
-                </Button>
+      {/* CAMADA 4: Gradiente de leitura na base */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 bottom-0 z-[4] h-[58%] md:h-[26%]"
+        style={{
+          background:
+            'linear-gradient(to top, #152E96 0%, #1836A8 34%, rgba(29, 63, 191, 0.85) 62%, rgba(29, 63, 191, 0) 100%)',
+        }}
+      />
 
-                <Button
-                  href="#contato"
-                  variant="secondary"
-                  className="shrink-0 whitespace-nowrap font-body font-medium"
-                >
-                  {HERO_CONTENT.secondaryCta}
-                </Button>
-              </div>
+      {/* CAMADA 5: Conteúdo de frente */}
+      <div
+        ref={foregroundRef}
+        className="relative z-[5] h-full w-full max-w-[1440px] mx-auto px-5 sm:px-10 lg:px-14"
+      >
+        {/* Bloco inferior esquerdo (texto principal da referência + botões de mesmo tamanho) */}
+        <div className="hero-reveal-item absolute inset-x-5 sm:inset-x-10 md:inset-x-auto md:left-10 lg:left-14 bottom-[16px] sm:bottom-[22px] lg:bottom-[28px] md:max-w-[430px] flex flex-col items-start">
+          <span className="md:hidden font-mono text-[10.5px] font-semibold uppercase tracking-[0.18em] text-[#EAFF38] drop-shadow-[0_0_14px_rgba(234,255,56,0.35)] mb-1.5">
+            Full Stack Developer
+          </span>
 
-              {/* Scannable Key Pillars Strip */}
-              <dl className="mt-2 hidden max-w-2xl grid-cols-1 gap-4 border-t border-line pt-5 sm:grid-cols-3 sm:gap-6 md:grid">
-                {HERO_CONTENT.highlights.map((item) => (
-                  <div key={item.label} className="flex flex-col gap-1">
-                    <dt className="font-mono text-[11px] font-medium uppercase tracking-wider text-cobalt">
-                      {item.label}
-                    </dt>
-                    <dd className="font-display text-[15px] font-bold text-ink">
-                      {item.value}
-                    </dd>
-                  </div>
-                ))}
-              </dl>
-            </div>
+          <h1 className="font-display font-bold uppercase text-[clamp(20px,5.2vw,25px)] md:text-[clamp(21px,2.15vw,32px)] leading-[1.06] tracking-[-0.025em] text-white">
+            {HERO_CONTENT.titleLines.map((line) => {
+              const hasHighlight = line.includes(HERO_CONTENT.highlightWord);
+              if (!hasHighlight) {
+                return (
+                  <span key={line} className="block">
+                    {line}
+                  </span>
+                );
+              }
 
-            {/* Clean, Uncluttered Editorial Portrait */}
-            <div className="order-1 relative z-10 flex justify-center lg:order-2 lg:col-span-5 lg:justify-end">
-              <div className="relative w-full max-w-none pb-0 pr-0 md:max-w-[360px] md:pb-3 md:pr-3 lg:max-w-[420px]">
-                <div
-                  aria-hidden="true"
-                  className="absolute inset-0 hidden translate-x-3 translate-y-3 rounded-[24px] bg-cobalt md:block"
-                />
-                <div className="hero-photo-frame relative h-[calc(100svh-4rem)] min-h-[540px] max-h-[800px] w-full overflow-hidden bg-canvas-alt md:aspect-[4/5] md:h-auto md:min-h-0 md:max-h-none md:rounded-[24px] md:border-2 md:border-cobalt md:bg-canvas-alt md:shadow-editorial">
-                  {!imageError ? (
-                    <img
-                      src={ABOUT_CONTENT.photoUrl}
-                      alt="Retrato de Eduardo Oliveira usando camisa escura, em um espaço interno"
-                      width={1000}
-                      height={1502}
-                      decoding="async"
-                      loading="eager"
-                      referrerPolicy="no-referrer"
-                      onError={() => setImageError(true)}
-                      className="hero-photo-image h-full w-full object-cover object-[center_18%] md:object-top"
-                    />
-                  ) : (
-                    <div className="flex h-full w-full flex-col items-center justify-center gap-3 bg-gradient-to-br from-canvas-alt to-cobalt-tint p-6 text-center">
-                      <div className="hero-photo-image flex h-20 w-20 items-center justify-center rounded-full bg-cobalt font-display text-[28px] font-bold text-on-cobalt">
-                        <span>
-                          Dev<span className="text-lime">Edu.</span>
-                        </span>
-                      </div>
-                      <span className="font-mono text-[12px] uppercase text-ink-soft">
-                        Eduardo Oliveira
-                      </span>
-                    </div>
-                  )}
+              const [before, after] = line.split(HERO_CONTENT.highlightWord);
+              return (
+                <span key={line} className="block">
+                  {before}
+                  <mark className="inline-block rounded-[6px] bg-[#D9F24A] px-2 py-0 text-[#0F172A]">
+                    {HERO_CONTENT.highlightWord}
+                  </mark>
+                  {after}
+                </span>
+              );
+            })}
+          </h1>
 
-                </div>
-              </div>
-            </div>
+          <p className="font-body text-[12.5px] sm:text-[13.5px] leading-[1.45] text-white/80 max-w-[330px] md:max-w-[360px] mt-2">
+            Desenvolvo sistemas, aplicações e experiências digitais que unem tecnologia,
+            funcionalidade e design.
+          </p>
+
+          {/* Dois botões exatamente do mesmo tamanho */}
+          <div className="mt-3.5 grid grid-cols-2 gap-2.5 sm:gap-3 w-full sm:w-max pointer-events-auto">
+            <a
+              href={CONTACT_CONTENT.instagramUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center justify-center rounded-full bg-[#D9F24A] text-[#0F172A] min-h-[40px] sm:min-h-[42px] px-2.5 sm:px-5 py-2 font-display text-[11px] sm:text-[13px] font-bold text-center whitespace-nowrap hover:brightness-105 transition duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+            >
+              Conversar no Instagram
+            </a>
+
+            <a
+              href="#projetos"
+              className="inline-flex items-center justify-center rounded-full border border-white/55 text-white min-h-[40px] sm:min-h-[42px] px-2.5 sm:px-5 py-2 font-body text-[11px] sm:text-[13px] font-medium text-center whitespace-nowrap hover:border-[#EAFF38] hover:text-[#EAFF38] transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#EAFF38]"
+            >
+              Ver projetos
+            </a>
           </div>
+
+          {/* Links diretos com ícones no mobile */}
+          <nav
+            aria-label="Links diretos mobile"
+            className="md:hidden mt-3 pt-2.5 border-t border-white/15 w-full flex items-center justify-between text-[12px] font-medium text-white/90 pointer-events-auto"
+          >
+            {socialLinks.map((item) => {
+              const Icon = item.icon;
+              return (
+                <a
+                  key={item.label}
+                  href={item.href}
+                  target={item.external ? '_blank' : undefined}
+                  rel={item.external ? 'noopener noreferrer' : undefined}
+                  className="inline-flex items-center gap-1.5 hover:text-[#EAFF38] transition-colors py-0.5"
+                >
+                  <Icon className="w-3.5 h-3.5 text-[#EAFF38]" aria-hidden="true" />
+                  <span>{item.label}</span>
+                </a>
+              );
+            })}
+          </nav>
         </div>
 
-        <MarqueeStrip items={HERO_MARQUEE_ITEMS} direction="left" theme="cobalt" />
+        {/* Bloco inferior direito (desktop) com cor mais viva e ícones */}
+        <div className="hero-reveal-item hidden md:flex flex-col items-end text-right absolute right-10 lg:right-14 bottom-[22px] lg:bottom-[28px]">
+          <p className="font-display font-bold text-[clamp(22px,2.4vw,36px)] leading-[1.06] tracking-[-0.02em] text-[#EAFF38] drop-shadow-[0_0_18px_rgba(234,255,56,0.32)]">
+            Full Stack
+            <br />
+            Developer
+          </p>
+
+          <nav
+            aria-label="Links diretos"
+            className="mt-3.5 flex items-center gap-5 pointer-events-auto"
+          >
+            {socialLinks.map((item) => {
+              const Icon = item.icon;
+              return (
+                <a
+                  key={item.label}
+                  href={item.href}
+                  target={item.external ? '_blank' : undefined}
+                  rel={item.external ? 'noopener noreferrer' : undefined}
+                  className="group inline-flex items-center gap-1.5 font-body text-[12.5px] lg:text-[13px] font-medium text-white/90 hover:text-[#EAFF38] transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#EAFF38] rounded-[4px]"
+                >
+                  <Icon
+                    className="w-4 h-4 text-[#EAFF38] group-hover:scale-110 transition-transform duration-150"
+                    aria-hidden="true"
+                  />
+                  <span>{item.label}</span>
+                </a>
+              );
+            })}
+          </nav>
+        </div>
       </div>
     </section>
   );

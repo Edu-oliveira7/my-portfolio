@@ -8,7 +8,6 @@ import { IntroOverlay } from './components/IntroOverlay';
 import { Navbar } from './components/Navbar';
 import { Projects } from './components/Projects';
 import { Services } from './components/Services';
-import { Stack } from './components/Stack';
 import { usePortfolioAnimations } from './hooks/usePortfolioAnimations';
 
 export default function App() {
@@ -22,6 +21,12 @@ export default function App() {
     setHeroReady(true);
   }, []);
 
+  const handleReplayIntro = useCallback(() => {
+    window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
+    setHeroReady(false);
+    setShowIntro(true);
+  }, []);
+
   return (
     <div className="min-h-screen flex flex-col bg-canvas text-ink">
       {showIntro && <IntroOverlay onComplete={handleIntroComplete} />}
@@ -32,10 +37,9 @@ export default function App() {
         <Projects />
         <Services />
         <About />
-        <Stack />
         <Contact />
       </main>
-      <Footer />
+      <Footer onReplayIntro={handleReplayIntro} />
     </div>
   );
 }

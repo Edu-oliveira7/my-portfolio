@@ -21,9 +21,11 @@ export interface ProjectItem {
   id: string;
   number: string;
   category: string;
+  filterGroup: 'sistemas' | 'web';
   role: string;
   title: string;
   urlLabel: string;
+  liveUrl?: string;
   description: string;
   fullSummary: string;
   highlights: string[];
@@ -85,15 +87,38 @@ export const PROJECTS_CONTENT: {
   items: ProjectItem[];
 } = {
   sectionNumber: '01',
-  eyebrow: '01 · Trabalhos selecionados',
+  eyebrow: 'Trabalhos selecionados',
   title: 'Ideias que ganharam forma.',
   subtitle:
     'Projetos desenvolvidos com foco em clareza visual, fluxos bem resolvidos e código sólido.',
   items: [
     {
-      id: 'seorganize',
+      id: 'avengers-doomsday',
       number: '01',
+      category: 'Landing Page',
+      filterGroup: 'web',
+      role: 'Frontend & Motion',
+      title: 'Avengers: Doomsday',
+      urlLabel: 'doomdays-site.vercel.app',
+      liveUrl: 'https://doomdays-site.vercel.app/',
+      description:
+        'Experiência web imersiva centrada na ascensão do Doutor Destino, com estética sombria em obsidiana, aço escovado e verde esmeralda.',
+      fullSummary:
+        'Conceito web cinematográfico dedicado ao universo de Avengers: Doomsday (projeto conceitual de fã sem fins lucrativos). Reúne introdução com névoa esmeralda, hero com parallax independente em camadas, ruptura dimensional, dossiê em 5 pilares com spotlight reativo e modal acessível por teclado, sequência pinned no Multiverso e linha do tempo interativa do MCU até Doomsday.',
+      highlights: [
+        'Introdução cinematográfica e parallax multi-camada sincronizado com Lenis + GSAP ScrollTrigger',
+        'Sequência pinned no Multiverso e timeline interativa responsiva de Homem de Ferro (2008) até Doomsday',
+        'Dossiê Modal acessível por teclado (Esc e setas) preservando a rolagem e suporte a prefers-reduced-motion',
+      ],
+      technologies: ['React 19', 'TypeScript', 'Tailwind CSS v4', 'GSAP 3', 'ScrollTrigger', 'Lenis'],
+      screenshotUrl: '/assets/projects/avengers-doomsday.jpg',
+      screenshotAlt: 'Hero da landing page Avengers: Doomsday com o Doutor Destino e título metálico sobre névoa esmeralda',
+    },
+    {
+      id: 'seorganize',
+      number: '02',
       category: 'Sistema Web',
+      filterGroup: 'sistemas',
       role: 'Full-Stack & UI/UX',
       title: 'SeOrganize',
       urlLabel: 'seorganize.app · Sistema web',
@@ -110,8 +135,9 @@ export const PROJECTS_CONTENT: {
     },
     {
       id: 'f1-react',
-      number: '02',
+      number: '03',
       category: 'Experiência Web',
+      filterGroup: 'web',
       role: 'Frontend & Arquitetura SPA',
       title: 'F1 React',
       urlLabel: 'f1-react.app · Experiência web',
@@ -130,8 +156,9 @@ export const PROJECTS_CONTENT: {
     },
     {
       id: 'mapa-da-jornada',
-      number: '03',
+      number: '04',
       category: 'Aplicação Web',
+      filterGroup: 'sistemas',
       role: 'Frontend & Scrum Master',
       title: 'Mapa da Jornada',
       urlLabel: 'mapadajornada.app · Aplicação web',
@@ -153,7 +180,7 @@ export const PROJECTS_CONTENT: {
 
 export const SERVICES_CONTENT = {
   sectionNumber: '02',
-  eyebrow: '02 · Como posso ajudar',
+  eyebrow: 'Como posso ajudar',
   title: 'Serviços para tirar ideias do papel.',
   subtitle:
     'Do entendimento do problema à interface final e entrega do sistema em produção.',
@@ -240,7 +267,7 @@ export const PROCESS_CONTENT = {
 
 export const ABOUT_CONTENT = {
   sectionNumber: '03',
-  eyebrow: '03 · Quem está por trás',
+  eyebrow: 'Quem está por trás',
   title: 'Tecnologia, criatividade e propósito.',
   name: 'Eduardo Oliveira',
   roleLabel: 'Produto · Sistemas · Interface',
@@ -264,7 +291,7 @@ export const ABOUT_CONTENT = {
 
 export const STACK_CONTENT = {
   sectionNumber: '04',
-  eyebrow: '04 · Stack & Ferramentas',
+  eyebrow: 'Stack & Ferramentas',
   title: 'As ferramentas por trás das soluções.',
   subtitle:
     'Tecnologias escolhidas pela confiabilidade, velocidade de entrega e manutenção limpa.',
@@ -305,7 +332,7 @@ export const STACK_MARQUEE_ITEMS = [
 
 export const CONTACT_CONTENT = {
   sectionNumber: '05',
-  eyebrow: '05 · Vamos conversar',
+  eyebrow: 'Vamos conversar',
   title: 'Tem uma ideia? Vamos tirar do papel.',
   subtitle:
     'Se você precisa desenvolver um sistema, criar uma experiência web ou estruturar um produto digital, fale diretamente comigo.',

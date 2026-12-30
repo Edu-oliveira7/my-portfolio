@@ -1,9 +1,8 @@
 import { useEffect, useRef, useState } from 'react';
-import { ArrowRight, CheckCircle2, Clock, LayoutDashboard, ListTodo, X } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, CheckCircle2, Clock, LayoutDashboard, ListTodo, X } from 'lucide-react';
 import { PROJECTS_CONTENT, type ProjectItem } from '../data/portfolio';
 import { Eyebrow } from './ui/Eyebrow';
 import { SectionHeader } from './ui/SectionHeader';
-import { SectionNumber } from './ui/SectionNumber';
 import { SplitWords } from './ui/SplitWords';
 
 function SeOrganizePreview() {
@@ -14,81 +13,76 @@ function SeOrganizePreview() {
   ];
 
   return (
-    <span className="w-full h-full bg-canvas-alt p-3 sm:p-5 flex flex-col justify-between gap-3 text-left select-none">
+    <span className="w-full h-full bg-canvas-alt p-3 sm:p-4 flex flex-col justify-between gap-2.5 text-left select-none">
       {/* Mini App Header */}
-      <span className="flex items-center justify-between gap-3 bg-surface rounded-[12px] border border-line px-3.5 py-2.5">
-        <span className="flex items-center gap-2.5">
-          <span className="w-7 h-7 rounded-[8px] bg-cobalt text-lime flex items-center justify-center">
-            <LayoutDashboard className="w-4 h-4" aria-hidden="true" />
+      <span className="flex items-center justify-between gap-2 bg-surface rounded-[10px] border border-line px-3 py-2">
+        <span className="flex items-center gap-2">
+          <span className="w-6 h-6 rounded-[7px] bg-cobalt text-lime flex items-center justify-center">
+            <LayoutDashboard className="w-3.5 h-3.5" aria-hidden="true" />
           </span>
           <span className="block">
-            <span className="block font-display font-bold text-[13px] text-ink leading-none">
+            <span className="block font-display font-bold text-[12px] text-ink leading-none">
               SeOrganize
             </span>
-            <span className="block font-mono text-[10px] text-ink-soft mt-0.5">
+            <span className="block font-mono text-[9px] text-ink-soft mt-0.5">
               Painel de Produtividade
             </span>
           </span>
         </span>
-        <span className="px-2.5 py-1 rounded-[6px] bg-lime text-on-lime font-mono text-[10px] font-medium">
+        <span className="px-2 py-0.5 rounded-[5px] bg-lime text-on-lime font-mono text-[9px] font-medium">
           + Nova tarefa
         </span>
       </span>
 
       {/* Summary Metrics Row */}
-      <span className="grid grid-cols-3 gap-2.5">
-        <span className="block rounded-[10px] bg-surface border border-line p-2.5">
-          <span className="block font-mono text-[10px] text-ink-soft uppercase">Em andamento</span>
-          <span className="block font-display font-bold text-[18px] text-cobalt mt-0.5">08</span>
+      <span className="grid grid-cols-3 gap-2">
+        <span className="block rounded-[8px] bg-surface border border-line p-2">
+          <span className="block font-mono text-[9px] text-ink-soft uppercase">Andamento</span>
+          <span className="block font-display font-bold text-[15px] text-cobalt mt-0.5">08</span>
         </span>
-        <span className="block rounded-[10px] bg-surface border border-line p-2.5">
-          <span className="block font-mono text-[10px] text-ink-soft uppercase">Concluídas</span>
-          <span className="block font-display font-bold text-[18px] text-ink mt-0.5">24</span>
+        <span className="block rounded-[8px] bg-surface border border-line p-2">
+          <span className="block font-mono text-[9px] text-ink-soft uppercase">Concluídas</span>
+          <span className="block font-display font-bold text-[15px] text-ink mt-0.5">24</span>
         </span>
-        <span className="block rounded-[10px] bg-cobalt border border-cobalt p-2.5 text-on-cobalt">
-          <span className="block font-mono text-[10px] text-lime uppercase">Progresso</span>
-          <span className="block font-display font-bold text-[18px] mt-0.5">75%</span>
+        <span className="block rounded-[8px] bg-cobalt border border-cobalt p-2 text-on-cobalt">
+          <span className="block font-mono text-[9px] text-lime uppercase">Progresso</span>
+          <span className="block font-display font-bold text-[15px] mt-0.5">75%</span>
         </span>
       </span>
 
       {/* Task List Preview */}
-      <span className="rounded-[12px] bg-surface border border-line p-3 flex flex-col gap-2">
-        <span className="flex items-center justify-between pb-1.5 border-b border-line">
-          <span className="inline-flex items-center gap-1.5 font-mono text-[10px] font-medium uppercase text-cobalt">
-            <ListTodo className="w-3.5 h-3.5" aria-hidden="true" />
+      <span className="rounded-[10px] bg-surface border border-line p-2.5 flex flex-col gap-1.5">
+        <span className="flex items-center justify-between pb-1 border-b border-line">
+          <span className="inline-flex items-center gap-1 font-mono text-[9px] font-medium uppercase text-cobalt">
+            <ListTodo className="w-3 h-3" aria-hidden="true" />
             Prioridades de hoje
           </span>
-          <span className="font-mono text-[10px] text-ink-soft">3 itens</span>
+          <span className="font-mono text-[9px] text-ink-soft">3 itens</span>
         </span>
 
         {tasks.map((task) => (
           <span
             key={task.title}
-            className="flex items-center justify-between gap-2 rounded-[8px] bg-canvas px-2.5 py-1.5 border border-line/70"
+            className="flex items-center justify-between gap-2 rounded-[6px] bg-canvas px-2 py-1 border border-line/70"
           >
-            <span className="flex items-center gap-2 min-w-0">
+            <span className="flex items-center gap-1.5 min-w-0">
               {task.status === 'done' ? (
-                <CheckCircle2 className="w-3.5 h-3.5 text-cobalt shrink-0" aria-hidden="true" />
+                <CheckCircle2 className="w-3 h-3 text-cobalt shrink-0" aria-hidden="true" />
               ) : (
-                <Clock className="w-3.5 h-3.5 text-ink-soft shrink-0" aria-hidden="true" />
+                <Clock className="w-3 h-3 text-ink-soft shrink-0" aria-hidden="true" />
               )}
-              <span className="font-body text-[11px] sm:text-[12px] font-medium text-ink truncate">
+              <span className="font-body text-[10.5px] font-medium text-ink truncate">
                 {task.title}
               </span>
             </span>
-            <span className="flex items-center gap-1.5 shrink-0">
-              <span className="hidden sm:inline-block px-2 py-0.5 rounded-[4px] bg-cobalt-tint text-cobalt font-mono text-[9px] font-medium">
-                {task.tag}
-              </span>
-              <span
-                className={`px-2 py-0.5 rounded-[4px] font-mono text-[9px] font-medium ${
-                  task.priority === 'Alta'
-                    ? 'bg-lime text-on-lime'
-                    : 'bg-canvas-alt text-ink-soft'
-                }`}
-              >
-                {task.priority}
-              </span>
+            <span
+              className={`px-1.5 py-0.5 rounded-[4px] font-mono text-[8.5px] font-medium shrink-0 ${
+                task.priority === 'Alta'
+                  ? 'bg-lime text-on-lime'
+                  : 'bg-canvas-alt text-ink-soft'
+              }`}
+            >
+              {task.priority}
             </span>
           </span>
         ))}
@@ -97,14 +91,21 @@ function SeOrganizePreview() {
   );
 }
 
+function getScreenshotDimensions(id: string): { width: number; height: number } {
+  if (id === 'avengers-doomsday') return { width: 1365, height: 637 };
+  if (id === 'f1-react') return { width: 1366, height: 636 };
+  return { width: 1600, height: 900 };
+}
+
 function ProjectVisual({ project }: { project: ProjectItem }) {
   if (project.screenshotUrl) {
+    const { width, height } = getScreenshotDimensions(project.id);
     return (
       <img
         src={project.screenshotUrl}
         alt={project.screenshotAlt ?? `Imagem do projeto ${project.title}`}
-        width={project.id === 'f1-react' ? 1366 : 1600}
-        height={project.id === 'f1-react' ? 636 : 900}
+        width={width}
+        height={height}
         decoding="async"
         loading="lazy"
         className="project-preview-image w-full h-full object-cover object-top"
@@ -165,17 +166,15 @@ export function Projects() {
     };
   }, [selectedProject]);
 
-  const [featuredProject, ...secondaryProjects] = PROJECTS_CONTENT.items;
+  const [featuredProject, ...gridProjects] = PROJECTS_CONTENT.items;
 
   return (
     <section
       id="projetos"
       className="relative overflow-hidden bg-canvas-alt border-b border-line py-20 sm:py-24 lg:py-32"
     >
-      <SectionNumber>{PROJECTS_CONTENT.sectionNumber}</SectionNumber>
-
       <div className="relative z-10 max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">
-        <div className="reveal-up flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12 lg:mb-16">
+        <div className="reveal-up flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12 lg:mb-14">
           <SectionHeader
             eyebrow={<Eyebrow>{PROJECTS_CONTENT.eyebrow}</Eyebrow>}
             title={<SplitWords text={PROJECTS_CONTENT.title} />}
@@ -187,25 +186,25 @@ export function Projects() {
           </p>
         </div>
 
-        <div className="flex flex-col gap-8 lg:gap-10">
-          {/* Featured Project Card (Full Width Editorial Split) */}
+        <div className="flex flex-col gap-8">
+          {/* Featured Project Card */}
           {featuredProject && (
             <article className="reveal-up rounded-[24px] bg-surface border border-line shadow-card-float p-6 sm:p-8 lg:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
               <div className="order-2 flex flex-col gap-5 lg:order-1 lg:col-span-5">
                 <div className="flex flex-wrap items-center gap-2.5">
                   <span className="px-2.5 py-1 rounded-[6px] bg-cobalt text-on-cobalt font-mono text-[11px] font-medium uppercase tracking-wide">
-                    Destaque · {featuredProject.number}
+                    {featuredProject.category}
                   </span>
-                  <span className="font-mono text-[12px] font-medium text-cobalt uppercase tracking-wide">
-                    {featuredProject.category} · {featuredProject.role}
+                  <span className="font-mono text-[12px] font-medium text-ink-soft">
+                    {featuredProject.role}
                   </span>
                 </div>
 
-                <h3 className="font-display font-bold text-[32px] sm:text-[40px] leading-[1.08] tracking-[-0.03em] text-ink">
+                <h3 className="font-display font-bold text-[32px] sm:text-[38px] leading-[1.08] tracking-[-0.03em] text-ink">
                   {featuredProject.title}
                 </h3>
 
-                <p className="font-body text-[16px] leading-[1.6] text-ink-soft text-pretty">
+                <p className="font-body text-[15.5px] sm:text-[16px] leading-[1.6] text-ink-soft text-pretty">
                   {featuredProject.description}
                 </p>
 
@@ -231,18 +230,18 @@ export function Projects() {
                   {featuredProject.technologies.map((tech) => (
                     <li
                       key={tech}
-                      className="px-3 py-1 rounded-[8px] bg-cobalt-tint text-cobalt font-mono text-[12px] font-medium"
+                      className="px-2.5 py-1 rounded-[8px] bg-cobalt-tint text-cobalt font-mono text-[11.5px] font-medium"
                     >
                       {tech}
                     </li>
                   ))}
                 </ul>
 
-                <div className="pt-1">
+                <div className="pt-1 flex flex-wrap items-center gap-3">
                   <button
                     type="button"
                     onClick={() => setSelectedProject(featuredProject)}
-                    className="group inline-flex items-center justify-center gap-2.5 min-h-[48px] px-6 py-3 rounded-[8px] bg-lime text-on-lime font-display text-[15px] font-bold hover:bg-cobalt hover:text-on-cobalt transition-colors duration-150 cursor-pointer whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cobalt focus-visible:ring-offset-2 focus-visible:ring-offset-surface"
+                    className="group inline-flex items-center justify-center gap-2 min-h-[46px] px-5 py-2.5 rounded-[8px] bg-lime text-on-lime font-display text-[14.5px] font-bold hover:bg-cobalt hover:text-on-cobalt transition-colors duration-150 cursor-pointer whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cobalt focus-visible:ring-offset-2 focus-visible:ring-offset-surface"
                   >
                     <span>Ver detalhes</span>
                     <ArrowRight
@@ -250,6 +249,21 @@ export function Projects() {
                       aria-hidden="true"
                     />
                   </button>
+
+                  {featuredProject.liveUrl && (
+                    <a
+                      href={featuredProject.liveUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="group inline-flex items-center justify-center gap-2 min-h-[46px] px-5 py-2.5 rounded-[8px] border border-line bg-canvas text-ink font-display text-[14.5px] font-semibold hover:border-cobalt hover:text-cobalt transition-colors duration-150 whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cobalt"
+                    >
+                      <span>Visitar site</span>
+                      <ArrowUpRight
+                        className="w-4 h-4 transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                        aria-hidden="true"
+                      />
+                    </a>
+                  )}
                 </div>
               </div>
 
@@ -284,29 +298,29 @@ export function Projects() {
             </article>
           )}
 
-          {/* Secondary Projects 2-Column Balanced Grid */}
-          <div className="reveal-stagger grid grid-cols-1 lg:grid-cols-2 gap-8">
-            {secondaryProjects.map((project) => (
+          {/* 3-Column Grid for Remaining Projects */}
+          <div className="reveal-stagger grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-7">
+            {gridProjects.map((project) => (
               <article
                 key={project.id}
-                className="reveal-card rounded-[24px] bg-surface border border-line shadow-card-float p-6 sm:p-8 flex flex-col justify-between gap-6 transition-all duration-200 hover:-translate-y-1 hover:border-cobalt/50"
+                className="reveal-card rounded-[22px] bg-surface border border-line shadow-card-float p-5 sm:p-6 flex flex-col justify-between gap-5 transition-all duration-200 hover:-translate-y-1 hover:border-cobalt/50"
               >
-                <div className="flex flex-col gap-5">
+                <div className="flex flex-col gap-4">
                   <button
                     type="button"
                     data-cursor="view"
                     onClick={() => setSelectedProject(project)}
                     aria-label={`Abrir detalhes do projeto ${project.title}`}
-                    className="group w-full text-left rounded-[16px] bg-canvas border border-line overflow-hidden cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cobalt focus-visible:ring-offset-2 focus-visible:ring-offset-surface"
+                    className="group w-full text-left rounded-[14px] bg-canvas border border-line overflow-hidden cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cobalt focus-visible:ring-offset-2 focus-visible:ring-offset-surface"
                   >
-                    <span className="flex items-center justify-between gap-3 px-3.5 py-2.5 bg-canvas border-b border-line">
+                    <span className="flex items-center justify-between gap-3 px-3 py-2 bg-canvas border-b border-line">
                       <span className="flex items-center gap-1.5" aria-hidden="true">
-                        <span className="w-2.5 h-2.5 rounded-full bg-line" />
-                        <span className="w-2.5 h-2.5 rounded-full bg-cobalt" />
-                        <span className="w-2.5 h-2.5 rounded-full bg-lime" />
+                        <span className="w-2 h-2 rounded-full bg-line" />
+                        <span className="w-2 h-2 rounded-full bg-cobalt" />
+                        <span className="w-2 h-2 rounded-full bg-lime" />
                       </span>
-                      <span className="flex-1 max-w-[220px] mx-auto px-2.5 py-0.5 rounded-[5px] bg-surface border border-line text-center truncate">
-                        <span className="font-mono text-[11px] text-ink-soft">
+                      <span className="flex-1 max-w-[200px] mx-auto px-2 py-0.5 rounded-[5px] bg-surface border border-line text-center truncate">
+                        <span className="font-mono text-[10px] text-ink-soft">
                           {project.urlLabel}
                         </span>
                       </span>
@@ -319,52 +333,71 @@ export function Projects() {
                     </span>
                   </button>
 
-                  <div className="flex flex-col gap-3">
-                    <div className="flex items-center justify-between gap-3">
-                      <span className="font-mono text-[12px] font-medium text-cobalt uppercase tracking-wide">
-                        {project.number} · {project.category}
+                  <div className="flex flex-col gap-2">
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <span className="px-2.5 py-0.5 rounded-[6px] bg-cobalt-tint font-mono text-[11px] font-medium text-cobalt uppercase tracking-wide">
+                        {project.category}
                       </span>
-                      <span className="font-mono text-[11px] text-ink-soft">
+                      <span className="font-mono text-[10.5px] text-ink-soft">
                         {project.role}
                       </span>
                     </div>
 
-                    <h3 className="font-display font-bold text-[28px] sm:text-[32px] leading-[1.1] tracking-[-0.02em] text-ink">
+                    <h3 className="font-display font-bold text-[24px] sm:text-[26px] leading-[1.12] tracking-[-0.02em] text-ink">
                       {project.title}
                     </h3>
 
-                    <p className="font-body text-[15px] sm:text-[16px] leading-[1.6] text-ink-soft text-pretty">
+                    <p className="font-body text-[14.5px] leading-[1.55] text-ink-soft text-pretty line-clamp-3">
                       {project.description}
                     </p>
                   </div>
                 </div>
 
-                <div className="flex flex-wrap items-center justify-between gap-4 pt-4 border-t border-line">
+                <div className="flex flex-col gap-4 pt-3.5 border-t border-line">
                   <ul
                     aria-label={`Tecnologias utilizadas em ${project.title}`}
                     className="flex flex-wrap gap-1.5"
                   >
-                    {project.technologies.map((tech) => (
+                    {project.technologies.slice(0, 4).map((tech) => (
                       <li
                         key={tech}
-                        className="px-2.5 py-1 rounded-[6px] bg-cobalt-tint text-cobalt font-mono text-[11px] font-medium"
+                        className="px-2 py-0.5 rounded-[6px] bg-cobalt-tint text-cobalt font-mono text-[10.5px] font-medium"
                       >
                         {tech}
                       </li>
                     ))}
+                    {project.technologies.length > 4 && (
+                      <li className="px-2 py-0.5 rounded-[6px] bg-canvas-alt text-ink-soft font-mono text-[10.5px] font-medium">
+                        +{project.technologies.length - 4}
+                      </li>
+                    )}
                   </ul>
 
-                  <button
-                    type="button"
-                    onClick={() => setSelectedProject(project)}
-                    className="group inline-flex items-center gap-2 font-display text-[15px] font-bold text-cobalt hover:text-ink transition-colors duration-150 cursor-pointer shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cobalt rounded-[6px] px-1 py-0.5"
-                  >
-                    <span>Ver detalhes</span>
-                    <ArrowRight
-                      className="w-4 h-4 transition-transform duration-150 group-hover:translate-x-1"
-                      aria-hidden="true"
-                    />
-                  </button>
+                  <div className="flex items-center justify-between gap-3">
+                    <button
+                      type="button"
+                      onClick={() => setSelectedProject(project)}
+                      className="group inline-flex items-center gap-1.5 font-display text-[14px] font-bold text-cobalt hover:text-ink transition-colors duration-150 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cobalt rounded-[6px] px-1 py-0.5"
+                    >
+                      <span>Ver detalhes</span>
+                      <ArrowRight
+                        className="w-4 h-4 transition-transform duration-150 group-hover:translate-x-1"
+                        aria-hidden="true"
+                      />
+                    </button>
+
+                    {project.liveUrl && (
+                      <a
+                        href={project.liveUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1 font-mono text-[12px] font-medium text-ink-soft hover:text-cobalt transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cobalt rounded-[6px] px-1.5 py-0.5"
+                      >
+                        <span>Site ao vivo</span>
+                        <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
+                      </a>
+                    )}
+                  </div>
                 </div>
               </article>
             ))}
@@ -390,7 +423,7 @@ export function Projects() {
             <div className="flex items-start justify-between gap-4 border-b border-line pb-4">
               <div className="flex flex-col gap-1">
                 <Eyebrow>
-                  {selectedProject.number} · {selectedProject.category} · {selectedProject.role}
+                  {selectedProject.category} · {selectedProject.role}
                 </Eyebrow>
                 <h3
                   id="project-modal-title"
@@ -451,13 +484,27 @@ export function Projects() {
                 ))}
               </ul>
 
-              <a
-                href="#contato"
-                onClick={() => setSelectedProject(null)}
-                className="inline-flex items-center justify-center px-5 py-2.5 rounded-[8px] bg-lime text-on-lime font-display text-[16px] font-bold hover:bg-cobalt hover:text-on-cobalt transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cobalt"
-              >
-                Quero algo parecido
-              </a>
+              <div className="flex flex-wrap items-center gap-3">
+                {selectedProject.liveUrl && (
+                  <a
+                    href={selectedProject.liveUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-[8px] border border-line bg-canvas text-ink font-display text-[15px] font-semibold hover:border-cobalt hover:text-cobalt transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cobalt"
+                  >
+                    <span>Visitar site</span>
+                    <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
+                  </a>
+                )}
+
+                <a
+                  href="#contato"
+                  onClick={() => setSelectedProject(null)}
+                  className="inline-flex items-center justify-center px-5 py-2.5 rounded-[8px] bg-lime text-on-lime font-display text-[15px] font-bold hover:bg-cobalt hover:text-on-cobalt transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cobalt"
+                >
+                  Quero algo parecido
+                </a>
+              </div>
             </div>
           </div>
         </div>

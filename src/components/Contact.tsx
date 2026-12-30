@@ -3,7 +3,6 @@ import gsap from 'gsap';
 import { ArrowUpRight, Check, Copy, Mail } from 'lucide-react';
 import { CONTACT_CONTENT } from '../data/portfolio';
 import { Eyebrow } from './ui/Eyebrow';
-import { SectionNumber } from './ui/SectionNumber';
 import { SplitWords } from './ui/SplitWords';
 
 export function Contact() {
@@ -57,8 +56,6 @@ export function Contact() {
       id="contato"
       className="relative overflow-hidden bg-cobalt text-canvas py-20 sm:py-24 lg:py-32"
     >
-      <SectionNumber tone="light">{CONTACT_CONTENT.sectionNumber}</SectionNumber>
-
       <div className="relative z-10 max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">
         <div className="reveal-up flex flex-col gap-7">
           <Eyebrow tone="lime">

@@ -1,10 +1,25 @@
-import { useEffect } from 'react';
+import { useEffect, useLayoutEffect, useRef } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
 gsap.registerPlugin(ScrollTrigger);
 
 export function usePortfolioAnimations(heroReady: boolean) {
+  const heroReadyRef = useRef(heroReady);
+  heroReadyRef.current = heroReady;
+
+  // Hide the hero layers before the first paint, so the intro can never expose
+  // the portrait before the entrance timeline is ready.
+  useLayoutEffect(() => {
+    if (heroReady || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+    gsap.set('.hero-enter-bg', { opacity: 0.35, scale: 1.06 });
+    gsap.set('.hero-enter-nav', { y: -16, opacity: 0 });
+    gsap.set('.hero-enter-name', { y: 34, scale: 0.96, opacity: 0 });
+    gsap.set('.hero-enter-portrait', { y: 64, scale: 0.97, opacity: 0 });
+    gsap.set('.hero-reveal-item', { y: 18, opacity: 0 });
+  }, [heroReady]);
+
   useEffect(() => {
     const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (prefersReducedMotion) return;
@@ -15,41 +30,6 @@ export function usePortfolioAnimations(heroReady: boolean) {
     const initScrollAnimations = () => {
       if (disposed) return;
       const ctx = gsap.context(() => {
-        const heroLines = gsap.utils.toArray<HTMLElement>('.hero-line-inner');
-        if (!heroReady && heroLines.length > 0) {
-          gsap.set(heroLines, { yPercent: 105 });
-        }
-
-        const navbar = document.querySelector<HTMLElement>('[data-navbar]');
-        const readingProgress = document.querySelector<HTMLElement>('[data-reading-progress]');
-        if (navbar && readingProgress) {
-          const moveNavbar = gsap.quickTo(navbar, 'yPercent', {
-            duration: 0.25,
-            ease: 'power2.out',
-          });
-          ScrollTrigger.create({
-            trigger: document.documentElement,
-            start: 0,
-            end: 'max',
-            onUpdate: (trigger) =>
-              moveNavbar(trigger.scroll() < 80 || trigger.direction < 0 ? 0 : -100),
-          });
-          gsap.fromTo(
-            readingProgress,
-            { scaleX: 0 },
-            {
-              scaleX: 1,
-              ease: 'none',
-              scrollTrigger: {
-                trigger: document.documentElement,
-                start: 'top top',
-                end: 'bottom bottom',
-                scrub: true,
-              },
-            },
-          );
-        }
-
         gsap.utils.toArray<HTMLElement>('.reveal-up').forEach((el) => {
           gsap.from(el, {
             y: 24,
@@ -115,6 +95,45 @@ export function usePortfolioAnimations(heroReady: boolean) {
             },
           });
         });
+
+        const portrait = document.querySelector<HTMLElement>('.about-portrait');
+        if (portrait) {
+          gsap.fromTo(
+            portrait,
+            { clipPath: 'inset(100% 0 0 0)' },
+            {
+              clipPath: 'inset(0 0 0 0)',
+              duration: 0.85,
+              ease: 'power3.inOut',
+              clearProps: 'clipPath',
+              scrollTrigger: {
+                trigger: portrait,
+                start: 'top 82%',
+                once: true,
+              },
+            },
+          );
+        }
+
+        const limeFrame = document.querySelector<HTMLElement>('.about-lime-frame');
+        if (limeFrame) {
+          gsap.fromTo(
+            limeFrame,
+            { x: -12, y: -12 },
+            {
+              x: 0,
+              y: 0,
+              duration: 0.7,
+              ease: 'power3.out',
+              clearProps: 'transform',
+              scrollTrigger: {
+                trigger: limeFrame,
+                start: 'top 82%',
+                once: true,
+              },
+            },
+          );
+        }
 
         const timeline = document.querySelector('.process-timeline');
         if (timeline) {
@@ -284,72 +303,50 @@ export function usePortfolioAnimations(heroReady: boolean) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  // Hero headline masked reveal triggered at the exact moment intro completes
+  // Choreographed Hero layered entrance triggered when intro overlay completes
   useEffect(() => {
     if (!heroReady) return;
     const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (prefersReducedMotion) return;
 
-    let removeMagneticListeners = () => {};
     const context = gsap.context(() => {
-      const heroLines = gsap.utils.toArray<HTMLElement>('.hero-line-inner');
-      gsap.fromTo(
-        heroLines,
-        { yPercent: 105 },
-        {
-          yPercent: 0,
-          duration: 0.85,
-          stagger: 0.12,
-          ease: 'power4.out',
-          clearProps: 'transform',
-        },
-      );
+      requestAnimationFrame(() => ScrollTrigger.refresh());
+      const tl = gsap.timeline({ defaults: { clearProps: 'transform,opacity' } });
 
-      const heroFrame = document.querySelector<HTMLElement>('.hero-photo-frame');
-      const heroImage = document.querySelector<HTMLElement>('.hero-photo-image');
-      if (heroFrame && heroImage) {
-        gsap.fromTo(
-          heroFrame,
-          { clipPath: 'inset(0 0 100% 0)' },
-          {
-            clipPath: 'inset(0 0 0 0)',
-            duration: 0.85,
-            ease: 'power3.inOut',
-            clearProps: 'clipPath',
-          },
+      tl.fromTo(
+        '.hero-enter-bg',
+        { opacity: 0.35, scale: 1.06 },
+        { opacity: 1, scale: 1, duration: 1.5, ease: 'power2.out' },
+        0,
+      )
+        .fromTo(
+          '.hero-enter-nav',
+          { y: -16, opacity: 0 },
+          { y: 0, opacity: 1, duration: 0.8, ease: 'power3.out' },
+          2.05,
+        )
+        .fromTo(
+          '.hero-enter-name',
+          { y: 34, scale: 0.96, opacity: 0 },
+          { y: 0, scale: 1, opacity: 1, duration: 1.15, ease: 'power3.out' },
+          0.2,
+        )
+        .fromTo(
+          '.hero-enter-portrait',
+          { y: 64, scale: 0.97, opacity: 0 },
+          { y: 0, scale: 1, opacity: 1, duration: 1.2, ease: 'power3.out' },
+          1.05,
+        )
+        .fromTo(
+          '.hero-reveal-item',
+          { y: 18, opacity: 0 },
+          { y: 0, opacity: 1, duration: 0.9, stagger: 0.12, ease: 'power3.out' },
+          2.05,
         );
-        gsap.fromTo(
-          heroImage,
-          { scale: 1.1 },
-          { scale: 1, duration: 0.95, ease: 'power3.out', clearProps: 'transform' },
-        );
-      }
-
-      const magneticButton = document.querySelector<HTMLElement>('[data-magnetic]');
-      if (magneticButton && window.matchMedia('(pointer: fine)').matches) {
-        const moveX = gsap.quickTo(magneticButton, 'x', { duration: 0.3, ease: 'power3.out' });
-        const moveY = gsap.quickTo(magneticButton, 'y', { duration: 0.3, ease: 'power3.out' });
-        const handleMove = (event: PointerEvent) => {
-          const bounds = magneticButton.getBoundingClientRect();
-          moveX((event.clientX - bounds.left - bounds.width / 2) * 0.12);
-          moveY((event.clientY - bounds.top - bounds.height / 2) * 0.12);
-        };
-        const reset = () => {
-          moveX(0);
-          moveY(0);
-        };
-        magneticButton.addEventListener('pointermove', handleMove);
-        magneticButton.addEventListener('pointerleave', reset);
-        removeMagneticListeners = () => {
-          magneticButton.removeEventListener('pointermove', handleMove);
-          magneticButton.removeEventListener('pointerleave', reset);
-        };
-      }
     });
 
     return () => {
       context.revert();
-      removeMagneticListeners();
     };
   }, [heroReady]);
 }

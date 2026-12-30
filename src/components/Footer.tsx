@@ -1,6 +1,11 @@
+import { RotateCcw } from 'lucide-react';
 import { CONTACT_CONTENT } from '../data/portfolio';
 
-export function Footer() {
+interface FooterProps {
+  onReplayIntro?: () => void;
+}
+
+export function Footer({ onReplayIntro }: FooterProps) {
   return (
     <footer className="bg-canvas-alt text-ink border-t border-line py-10">
       <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 flex flex-col sm:flex-row sm:items-center justify-between gap-6">
@@ -17,6 +22,16 @@ export function Footer() {
         </div>
 
         <nav aria-label="Links do rodapé" className="flex flex-wrap items-center gap-5">
+          {onReplayIntro && (
+            <button
+              type="button"
+              onClick={onReplayIntro}
+              className="inline-flex items-center gap-1.5 font-mono text-[12px] font-medium text-cobalt hover:text-ink transition-colors duration-150 rounded-[6px] px-2.5 py-1 border border-line bg-surface hover:border-cobalt cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cobalt"
+            >
+              <RotateCcw className="w-3.5 h-3.5" aria-hidden="true" />
+              <span>Rever abertura</span>
+            </button>
+          )}
           <a
             href={CONTACT_CONTENT.instagramUrl}
             target="_blank"

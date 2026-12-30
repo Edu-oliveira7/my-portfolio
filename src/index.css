@@ -2,6 +2,8 @@
 
 @theme {
   --font-display: "Space Grotesk", sans-serif;
+  --font-anton: "Anton", sans-serif;
+  --font-oswald: "Oswald", sans-serif;
   --font-body: "Inter", sans-serif;
   --font-mono: "JetBrains Mono", monospace;
 

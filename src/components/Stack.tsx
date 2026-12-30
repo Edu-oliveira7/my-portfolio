@@ -3,7 +3,6 @@ import { STACK_CONTENT, STACK_MARQUEE_ITEMS } from '../data/portfolio';
 import { MarqueeStrip } from './MarqueeStrip';
 import { Eyebrow } from './ui/Eyebrow';
 import { SectionHeader } from './ui/SectionHeader';
-import { SectionNumber } from './ui/SectionNumber';
 import { SplitWords } from './ui/SplitWords';
 
 const STACK_ICONS = [Globe, Server, Database, Palette];
@@ -14,8 +13,6 @@ export function Stack() {
       id="stack"
       className="relative overflow-hidden bg-canvas-alt pt-20 sm:pt-24 lg:pt-28"
     >
-      <SectionNumber>{STACK_CONTENT.sectionNumber}</SectionNumber>
-
       <div className="relative z-10 max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 pb-16 sm:pb-20 lg:pb-24">
         <div className="reveal-up flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12">
           <SectionHeader

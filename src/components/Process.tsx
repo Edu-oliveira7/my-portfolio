@@ -19,9 +19,9 @@ export function Process() {
       <div className="process-timeline relative">
         <div
           aria-hidden="true"
-          className="absolute bottom-7 left-1/2 top-7 w-[3px] -translate-x-1/2 overflow-hidden rounded-full bg-line"
+          className="absolute bottom-7 left-1/2 top-7 w-[4px] -translate-x-1/2 overflow-hidden rounded-full bg-line"
         >
-          <div className="process-line-v w-full h-full bg-cobalt origin-top" />
+          <div className="process-line-v w-full h-full bg-gradient-to-b from-cobalt via-cobalt to-lime origin-top" />
         </div>
 
         <ol className="relative z-10 grid grid-cols-[minmax(0,1fr)_3.5rem_minmax(0,1fr)] gap-y-8">

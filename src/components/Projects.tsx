@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { ArrowRight, ArrowUpRight, CheckCircle2, Clock, LayoutDashboard, ListTodo, X } from 'lucide-react';
 import { PROJECTS_CONTENT, type ProjectItem } from '../data/portfolio';
 import { Eyebrow } from './ui/Eyebrow';
@@ -406,14 +407,15 @@ export function Projects() {
       </div>
 
       {/* Case Study Detail Modal */}
-      {selectedProject && (
-        <div
-          role="dialog"
-          aria-modal="true"
-          aria-labelledby="project-modal-title"
-          className="fixed inset-0 z-[60] flex items-center justify-center p-4 sm:p-6 bg-ink/70 backdrop-blur-xs"
-          onClick={() => setSelectedProject(null)}
-        >
+      {selectedProject &&
+        createPortal(
+          <div
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="project-modal-title"
+            className="fixed inset-0 z-[60] flex items-center justify-center p-4 sm:p-6 bg-ink/70 backdrop-blur-xs"
+            onClick={() => setSelectedProject(null)}
+          >
           <div
             ref={modalRef}
             tabIndex={-1}
@@ -507,8 +509,9 @@ export function Projects() {
               </div>
             </div>
           </div>
-        </div>
-      )}
+          </div>,
+          document.body,
+        )}
     </section>
   );
 }

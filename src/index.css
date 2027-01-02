@@ -54,6 +54,55 @@
   }
 }
 
+@media (prefers-reduced-motion: no-preference) {
+  [data-hero-state='pending'] .hero-enter-bg {
+    opacity: 0.4;
+    transform: translate3d(0, 0, 0) scale(1.04);
+    will-change: transform, opacity;
+  }
+
+  [data-hero-state='pending'] .hero-enter-nav,
+  [data-hero-state='pending'] .hero-enter-name,
+  [data-hero-state='pending'] .hero-enter-portrait,
+  [data-hero-state='pending'] .hero-reveal-item {
+    opacity: 0;
+    visibility: hidden;
+    will-change: transform, opacity;
+  }
+}
+
+.hero-portrait-mask {
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 72%, transparent 98%);
+  mask-image: linear-gradient(to bottom, #000 0%, #000 72%, transparent 98%);
+}
+
+.hero-bottom-gradient {
+  background: linear-gradient(
+    to top,
+    #152E96 0%,
+    #152E96 54%,
+    rgba(21, 46, 150, 0.86) 76%,
+    rgba(29, 63, 191, 0) 100%
+  );
+}
+
+@media (min-width: 768px) {
+  .hero-portrait-mask {
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+
+  .hero-bottom-gradient {
+    background: linear-gradient(
+      to top,
+      #152E96 0%,
+      #1836A8 34%,
+      rgba(29, 63, 191, 0.85) 62%,
+      rgba(29, 63, 191, 0) 100%
+    );
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html:focus-within {
     scroll-behavior: auto;

@@ -13,11 +13,15 @@ export function usePortfolioAnimations(heroReady: boolean) {
   useLayoutEffect(() => {
     if (heroReady || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
-    gsap.set('.hero-enter-bg', { opacity: 0.35, scale: 1.06 });
-    gsap.set('.hero-enter-nav', { y: -16, opacity: 0 });
-    gsap.set('.hero-enter-name', { y: 34, scale: 0.96, opacity: 0 });
-    gsap.set('.hero-enter-portrait', { y: 64, scale: 0.97, opacity: 0 });
-    gsap.set('.hero-reveal-item', { y: 18, opacity: 0 });
+    gsap.set('.hero-enter-bg', { opacity: 0.4, scale: 1.04, force3D: true });
+    gsap.set('.hero-enter-nav', { y: -14, autoAlpha: 0, force3D: true });
+    gsap.set(['.hero-enter-name', '.hero-enter-portrait'], {
+      y: 36,
+      scale: 0.98,
+      autoAlpha: 0,
+      force3D: true,
+    });
+    gsap.set('.hero-reveal-item', { y: 22, autoAlpha: 0, force3D: true });
   }, [heroReady]);
 
   useEffect(() => {
@@ -303,45 +307,60 @@ export function usePortfolioAnimations(heroReady: boolean) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  // Choreographed Hero layered entrance triggered when intro overlay completes
-  useEffect(() => {
+  // Fluid single-stage Hero entrance: background, "EDUARDO" and the portrait enter
+  // together on GPU-composited layers, pause briefly, then reveal navbar and texts.
+  useLayoutEffect(() => {
     if (!heroReady) return;
     const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (prefersReducedMotion) return;
 
     const context = gsap.context(() => {
-      requestAnimationFrame(() => ScrollTrigger.refresh());
-      const tl = gsap.timeline({ defaults: { clearProps: 'transform,opacity' } });
+      const heroTargets = [
+        '.hero-enter-bg',
+        '.hero-enter-name',
+        '.hero-enter-portrait',
+        '.hero-enter-nav',
+        '.hero-reveal-item',
+      ];
+
+      const tl = gsap.timeline({
+        defaults: { force3D: true },
+        onComplete: () => {
+          gsap.set(heroTargets, { clearProps: 'transform,opacity,visibility,willChange' });
+          ScrollTrigger.refresh();
+        },
+      });
 
       tl.fromTo(
         '.hero-enter-bg',
-        { opacity: 0.35, scale: 1.06 },
-        { opacity: 1, scale: 1, duration: 1.5, ease: 'power2.out' },
+        { opacity: 0.4, scale: 1.04 },
+        { opacity: 1, scale: 1, duration: 1.0, ease: 'power2.out', immediateRender: true },
         0,
       )
         .fromTo(
+          ['.hero-enter-name', '.hero-enter-portrait'],
+          { y: 36, scale: 0.98, autoAlpha: 0 },
+          { y: 0, scale: 1, autoAlpha: 1, duration: 0.95, ease: 'power3.out', immediateRender: true },
+          0,
+        )
+        .fromTo(
           '.hero-enter-nav',
-          { y: -16, opacity: 0 },
-          { y: 0, opacity: 1, duration: 0.8, ease: 'power3.out' },
-          2.05,
-        )
-        .fromTo(
-          '.hero-enter-name',
-          { y: 34, scale: 0.96, opacity: 0 },
-          { y: 0, scale: 1, opacity: 1, duration: 1.15, ease: 'power3.out' },
-          0.2,
-        )
-        .fromTo(
-          '.hero-enter-portrait',
-          { y: 64, scale: 0.97, opacity: 0 },
-          { y: 0, scale: 1, opacity: 1, duration: 1.2, ease: 'power3.out' },
-          1.05,
+          { y: -14, autoAlpha: 0 },
+          { y: 0, autoAlpha: 1, duration: 0.7, ease: 'power2.out', immediateRender: true },
+          1.45,
         )
         .fromTo(
           '.hero-reveal-item',
-          { y: 18, opacity: 0 },
-          { y: 0, opacity: 1, duration: 0.9, stagger: 0.12, ease: 'power3.out' },
-          2.05,
+          { y: 22, autoAlpha: 0 },
+          {
+            y: 0,
+            autoAlpha: 1,
+            duration: 0.8,
+            stagger: 0.14,
+            ease: 'power3.out',
+            immediateRender: true,
+          },
+          1.45,
         );
     });
 

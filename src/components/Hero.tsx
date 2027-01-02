@@ -111,7 +111,7 @@ export function Hero() {
     <section
       ref={sectionRef}
       id="inicio"
-      className="relative w-full h-[100svh] overflow-hidden bg-cobalt text-white select-none"
+      className="relative w-full min-h-[100svh] md:h-[100svh] overflow-hidden bg-cobalt text-white select-none flex flex-col md:block"
     >
       {/* CAMADA 1: Fundo cobalto com profundidade sutil */}
       <div
@@ -129,11 +129,11 @@ export function Hero() {
       </div>
 
       {/* CAMADA 2: Nome gigante "EDUARDO" em verde-lima atrás da foto, largo no mobile e desktop */}
-      <div className="pointer-events-none absolute inset-0 z-[2]">
+      <div className="pointer-events-none relative z-[2] pt-[74px] sm:pt-[86px] shrink-0 md:pt-0 md:absolute md:inset-0">
         <div
           ref={giantNameRef}
           aria-hidden="true"
-          className="absolute inset-x-0 top-[10.5%] sm:top-[12.5%] lg:top-[14%] flex justify-center px-[2.5vw] sm:px-[3vw]"
+          className="flex justify-center px-[2.5vw] sm:px-[3vw] md:absolute md:inset-x-0 md:top-[12.5%] lg:top-[14%]"
         >
           <span
             className="hero-enter-name font-display font-bold uppercase leading-[0.86] tracking-[-0.045em] md:tracking-[-0.03em] text-[#D9F24A] whitespace-nowrap block"
@@ -146,9 +146,9 @@ export function Hero() {
         </div>
       </div>
 
-      {/* CAMADA 3: Retrato recortado sem fundo centralizado */}
-      <div className="pointer-events-none absolute bottom-[245px] sm:bottom-[210px] md:-bottom-3 left-1/2 -translate-x-1/2 z-[3] h-[48svh] sm:h-[54svh] md:h-[calc(78svh+12px)] flex items-end justify-center">
-        <div ref={portraitRef} className="h-full flex items-end justify-center">
+      {/* CAMADA 3: Retrato recortado sem fundo, ancorado na base do conteúdo no mobile e na base da tela no desktop */}
+      <div className="pointer-events-none relative z-[3] flex-1 -mt-8 sm:-mt-10 -mb-14 sm:-mb-16 flex items-end justify-center md:flex-none md:mt-0 md:mb-0 md:absolute md:-bottom-3 md:left-1/2 md:-translate-x-1/2 md:h-[calc(78svh+12px)]">
+        <div ref={portraitRef} className="w-full h-full flex items-end justify-center">
           <img
             src="/assets/eduardo-hero.png"
             alt="Retrato de Eduardo Oliveira"
@@ -156,7 +156,7 @@ export function Hero() {
             height={796}
             decoding="async"
             loading="eager"
-            className="hero-enter-portrait h-full w-auto max-w-[148vw] sm:max-w-[115vw] md:max-w-[92vw] object-contain object-bottom drop-shadow-[0_20px_42px_rgba(10,37,64,0.38)]"
+            className="hero-enter-portrait hero-portrait-mask w-[144vw] max-w-[620px] sm:w-[112vw] sm:max-w-[700px] h-auto shrink-0 md:h-full md:w-auto md:max-w-[92vw] object-contain object-bottom md:drop-shadow-[0_20px_42px_rgba(10,37,64,0.38)]"
           />
         </div>
       </div>
@@ -164,20 +164,16 @@ export function Hero() {
       {/* CAMADA 4: Gradiente de leitura na base */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 bottom-0 z-[4] h-[58%] md:h-[26%]"
-        style={{
-          background:
-            'linear-gradient(to top, #152E96 0%, #1836A8 34%, rgba(29, 63, 191, 0.85) 62%, rgba(29, 63, 191, 0) 100%)',
-        }}
+        className="hero-bottom-gradient pointer-events-none absolute inset-x-0 bottom-0 z-[4] h-[44%] sm:h-[40%] md:h-[26%]"
       />
 
       {/* CAMADA 5: Conteúdo de frente */}
       <div
         ref={foregroundRef}
-        className="relative z-[5] h-full w-full max-w-[1440px] mx-auto px-5 sm:px-10 lg:px-14"
+        className="relative z-[5] w-full px-5 sm:px-10 pt-3 pb-5 sm:pb-6 shrink-0 md:h-full md:max-w-[1440px] md:mx-auto md:px-10 lg:px-14 md:py-0"
       >
         {/* Bloco inferior esquerdo (texto principal da referência + botões de mesmo tamanho) */}
-        <div className="hero-reveal-item absolute inset-x-5 sm:inset-x-10 md:inset-x-auto md:left-10 lg:left-14 bottom-[16px] sm:bottom-[22px] lg:bottom-[28px] md:max-w-[430px] flex flex-col items-start">
+        <div className="hero-reveal-item md:absolute md:left-10 lg:left-14 md:bottom-[22px] lg:bottom-[28px] md:max-w-[430px] flex flex-col items-start">
           <span className="md:hidden font-mono text-[10.5px] font-semibold uppercase tracking-[0.18em] text-[#EAFF38] drop-shadow-[0_0_14px_rgba(234,255,56,0.35)] mb-1.5">
             Full Stack Developer
           </span>
